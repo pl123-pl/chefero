@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hello Demo</title>
+<style>
+  body {
+    font-family: -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    background: #f5f5f5;
+  }
+  button {
+    font-size: 1.2rem;
+    padding: 0.8rem 1.6rem;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+  }
+  button:active {
+    background: #1d4ed8;
+  }
+  #result {
+    margin-top: 1.5rem;
+    font-size: 1.5rem;
+    color: #111;
+  }
+</style>
+</head>
+<body>
+  <button id="callBtn">Call Backend</button>
+  <div id="result"></div>
+
+  <script>
+    document.getElementById('callBtn').addEventListener('click', async () => {
+      const result = document.getElementById('result');
+      result.textContent = 'Loading...';
+      try {
+        const res = await fetch('/api/hello');
+        const data = await res.json();
+        result.textContent = data.message;
+      } catch (err) {
+        result.textContent = 'Error contacting backend';
+      }
+    });
+  </script>
+</body>
+</html>
